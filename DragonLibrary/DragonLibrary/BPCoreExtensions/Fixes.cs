@@ -8,7 +8,7 @@ namespace DragonLibrary.BPCoreExtensions
 {
     public static class Fixes
     {
-        public static ActionsBuilder ApplyBuffWithDurationSecondsFixed(
+        /*public static ActionsBuilder ApplyBuffWithDurationSecondsFixed(
             this ActionsBuilder builder,
             Blueprint<BlueprintBuffReference> buff,
             float durationSeconds,
@@ -67,6 +67,6 @@ namespace DragonLibrary.BPCoreExtensions
             element.UseDurationSeconds = false;
             element.DurationValue = new ContextDurationValue() { m_IsExtendable = false };
             return builder.Add(element);
-        }
+        }*/
     }
 }

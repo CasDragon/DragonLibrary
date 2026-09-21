@@ -7,7 +7,7 @@ using UnityModManagerNet;
 namespace DragonLibrary.Utils
 {
     [AttributeUsage(AttributeTargets.Field)]
-    public class DragonLocalizedString(string key, string eNvalue, bool template = false, string cNvalue = "")
+    public class DragonLocalizedString(string key, string eNvalue, bool template = false, string cNvalue = "", bool autoTemplate = true)
         : Attribute
     {
         public string Key => key;
@@ -17,10 +17,12 @@ namespace DragonLibrary.Utils
         public string Chinese => cNvalue;
 
         public bool Template => template;
+        
+        public bool AutoTemplate => autoTemplate;
     }
 
 
-    public class LocalizedStringHelper
+    public static class LocalizedStringHelper
     {
         [DragonLocalizedString(disabledcontentstring, "Disabled Content")]
         public const string disabledcontentstring = "dragonlibrary.disabled";
@@ -46,8 +48,10 @@ namespace DragonLibrary.Utils
                     {
                         Key = str.Key,
                         ProcessTemplates = str.Template,
+                        AutoTemplate = str.AutoTemplate,
                         enGB = str.English,
-                        zhCN = str.Chinese
+                        zhCN = str.Chinese,
+                        
                     });
                 }
             }
@@ -64,6 +68,7 @@ namespace DragonLibrary.Utils
         {
             public string Key;
             public bool ProcessTemplates;
+            public bool AutoTemplate = true;
             public string enGB;
             public string zhCN;
 
