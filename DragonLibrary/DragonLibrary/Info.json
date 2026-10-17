@@ -2,11 +2,11 @@
   "Id": "DragonLibrary",
   "DisplayName": "DragonLibrary",
   "Author": "CascadingDragon",
-  "Version": "1.2.11",
+  "Version": "1.2.12",
   "ManagerVersion": "0.27.11",
   "Requirements": [],
   "AssemblyName": "DragonLibrary.dll",
   "EntryMethod": "DragonLibrary.Main.Load",
-  "HomePage": "",
+  "HomePage": "https://github.com/CasDragon/DragonLibrary",
   "Repository": ""
 }

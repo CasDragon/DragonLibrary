@@ -78,6 +78,22 @@ namespace DragonLibrary.BPCoreExtensions
             };
             return configurator.AddComponent(element);
         }
+        public static TBuilder AddContextIncreaseSpellDamage<T1, TBuilder>(
+            this BaseUnitFactConfigurator<T1, TBuilder> configurator,
+            ContextValue value,
+            bool spellsOnly = true,
+            bool onlyFirstDamage = false)
+            where T1 : BlueprintUnitFact
+            where TBuilder : BaseUnitFactConfigurator<T1, TBuilder>
+        {
+            ContextIncreaseSpellDamage element = new()
+            {
+                Value = value,
+                SpellsOnly = spellsOnly,
+                OnlyFirstDamage = onlyFirstDamage
+            };
+            return configurator.AddComponent(element);
+        }
         public static TBuilder AddBonusToBuffDC<T1, TBuilder>(
             this BaseUnitFactConfigurator<T1, TBuilder> configurator,
             BlueprintBuff buff,
