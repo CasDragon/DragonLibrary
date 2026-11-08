@@ -1,7 +1,8 @@
 ﻿using System.Reflection;
-using Kingmaker.Blueprints.JsonSystem;
+using HarmonyLib;
+using Kingmaker.Localization;
+using Kingmaker.Localization.Shared;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using UnityModManagerNet;
 
 namespace DragonLibrary.Utils
@@ -21,7 +22,7 @@ namespace DragonLibrary.Utils
         public bool AutoTemplate => autoTemplate;
     }
 
-
+    [HarmonyPatch]
     public static class LocalizedStringHelper
     {
         [DragonLocalizedString(disabledcontentstring, "Disabled Content")]
@@ -72,6 +73,37 @@ namespace DragonLibrary.Utils
             public string enGB;
             public string zhCN;
 
+        }
+        
+        public static List<(string key, string value, Locale lang)> ReplacementDict = [];
+
+        public static void ReplaceString(string key, string newValue, string lang = "enGB")
+        {
+            if (Enum.TryParse<Locale>(lang, out var locale))
+                ReplacementDict.Add(new ValueTuple<string, string, Locale>(key, newValue, locale));
+            else
+            {
+                Main.Log.Log($"Couldn't add new value to {key} in {lang} because it wasn't parsed correctly");
+            }
+        }
+        public static void ReplaceString(string key, string newValue, Locale lang = Locale.enGB)
+        {
+            ReplacementDict.Add(new ValueTuple<string, string, Locale>(key, newValue, lang));
+        }
+
+        [HarmonyPatch(typeof(LocalizationManager), nameof(LocalizationManager.OnLocaleChanged))]
+        [HarmonyPostfix]
+        public static void AfterLocaleChange(LocalizationManager __instance)
+        {
+            if (LocalizationManager.CurrentLocale == Locale.Sound || !ReplacementDict.Any()) return;
+            foreach (var item in ReplacementDict)
+            {
+                if (LocalizationManager.CurrentLocale != item.lang) continue;
+                LocalizationManager.CurrentPack!.m_Strings.TryGetValue(item.key, out var value);
+                if (value.Text == null) continue;
+                LocalizationManager.CurrentPack!.m_Strings[item.key] = new LocalizationPack.StringEntry()
+                    { Text = item.value };
+            }
         }
     }
 }
