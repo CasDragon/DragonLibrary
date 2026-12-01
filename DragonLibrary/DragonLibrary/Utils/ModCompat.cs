@@ -18,6 +18,7 @@ namespace DragonLibrary.Utils
         public static bool tttcore = false;
         public static bool wooloo = false;
         public static bool dragonchanges = false;
+        public static bool yogurt = false;
 
         public static void CheckForMods()
         {
@@ -32,6 +33,7 @@ namespace DragonLibrary.Utils
             tttcore = IsModEnabled("TabletopTweaks-Core.dll") || IsModEnabled("TabletopTweaks-Core");
             wooloo = IsModEnabled("WoolooMod", "owlcat");
             dragonchanges = IsModEnabled("DragonChanges");
+            yogurt = IsModEnabled("YogurtFixes", "owlcat");
         }
         public static bool IsModEnabled(string modName, string modtype = "umm")
         {
@@ -41,7 +43,7 @@ namespace DragonLibrary.Utils
                 "umm" => UnityModManager.modEntries.Any(mod =>
                     mod.Info.Id.Equals(modName) && mod.Enabled && !mod.ErrorOnLoading),
                 "owlcat" => OwlcatModificationsManager.Instance.AppliedModifications.Any(x =>
-                    x.Manifest.UniqueName == modName),
+                    x?.Manifest?.UniqueName == modName),
                 _ => false
             };
             LogModState(found, modName);
